@@ -6,7 +6,7 @@ import {
   Code2, Landmark, Brain, ChevronDown,
 } from "lucide-react";
 import { Globe, School } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/Section";
@@ -14,14 +14,6 @@ import heroImg from "@/assets/hero-classroom.jpg";
 import logo from "@/assets/g-academy-logo.png";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "G-Academy – Excellence in Education | Offline Coaching" },
-      { name: "description", content: "G-Academy offers offline coaching for High School, O Level, A Level, Matric, Inter & University students. All subjects, experienced faculty, proven results." },
-      { property: "og:title", content: "G-Academy – Excellence in Education" },
-      { property: "og:description", content: "Offline coaching for all levels with experienced faculty and proven results." },
-    ],
-  }),
   component: HomePage,
 });
 
@@ -379,6 +371,7 @@ function FAQSection() {
 }
 
 function HomePage() {
+  useEffect(() => { document.title = "G-Academy – Excellence in Education | Offline Coaching"; }, []);
   return (
     <>
       {/* HERO */}

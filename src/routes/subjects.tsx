@@ -19,26 +19,10 @@ import {
   Scroll,
   ChevronDown,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageHero } from "@/components/Section";
 
 export const Route = createFileRoute("/subjects")({
-  head: () => ({
-    meta: [
-      { title: "Subjects – G-Academy" },
-      {
-        name: "description",
-        content:
-          "All subjects taught at G-Academy across Matric, Intermediate, O/A Level and University programs.",
-      },
-      { property: "og:title", content: "Subjects at G-Academy" },
-      {
-        property: "og:description",
-        content:
-          "Complete subject coverage from Matriculation to BS degree level.",
-      },
-    ],
-  }),
   component: SubjectsPage,
 });
 
@@ -409,6 +393,7 @@ function LevelBlock({ level }: { level: (typeof levels)[0] }) {
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 function SubjectsPage() {
+  useEffect(() => { document.title = "Subjects – G-Academy"; }, []);
   return (
     <>
       <PageHero

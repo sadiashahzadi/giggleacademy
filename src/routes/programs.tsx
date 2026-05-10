@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
@@ -108,6 +109,7 @@ const programs = [
 ];
 
 function ProgramsPage() {
+  useEffect(() => { document.title = "Programs – G-Academy"; }, []);
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4 max-w-6xl">

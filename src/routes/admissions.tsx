@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { ClipboardList, FileCheck2, Wallet, Clock, Phone } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,14 +7,6 @@ import { PageHero } from "@/components/Section";
 import { DownloadFeeSheet } from "@/components/DownloadFeeSheet";
 
 export const Route = createFileRoute("/admissions")({
-  head: () => ({
-    meta: [
-      { title: "Admissions – G-Academy" },
-      { name: "description", content: "Admissions process, fee structure and class timings at G-Academy. Limited seats available." },
-      { property: "og:title", content: "Admissions at G-Academy" },
-      { property: "og:description", content: "How to apply, fee structure and class timings." },
-    ],
-  }),
   component: AdmissionsPage,
 });
 
@@ -38,6 +31,7 @@ const timings = [
 ];
 
 function AdmissionsPage() {
+  useEffect(() => { document.title = "Admissions – G-Academy"; }, []);
   return (
     <>
       <PageHero title="Admissions Open" description="Limited seats available for the new academic session.">

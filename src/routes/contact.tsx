@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MapPin, Phone, Mail, MessageCircle, Send } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,18 +10,11 @@ import { toast } from "sonner";
 import { PageHero } from "@/components/Section";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact – G-Academy" },
-      { name: "description", content: "Get in touch with G-Academy. Visit our campus, call, WhatsApp or send us a message." },
-      { property: "og:title", content: "Contact G-Academy" },
-      { property: "og:description", content: "Address, phone, WhatsApp and contact form." },
-    ],
-  }),
   component: ContactPage,
 });
 
 function ContactPage() {
+  useEffect(() => { document.title = "Contact – G-Academy"; }, []);
   const [submitting, setSubmitting] = useState(false);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {

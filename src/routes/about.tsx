@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import {
   Target,
   Eye,
@@ -28,22 +29,6 @@ import { PageHero } from "@/components/Section";
 import studentsImg from "@/assets/students-group.jpg";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us – G-Academy" },
-      {
-        name: "description",
-        content:
-          "Learn about G-Academy's mission, vision, faculty and our commitment to academic excellence.",
-      },
-      { property: "og:title", content: "About G-Academy" },
-      {
-        property: "og:description",
-        content:
-          "Mission, vision and the team behind G-Academy's offline coaching.",
-      },
-    ],
-  }),
   component: AboutPage,
 });
 
@@ -343,6 +328,7 @@ function WhyChooseFan() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 function AboutPage() {
+  useEffect(() => { document.title = "About Us – G-Academy"; }, []);
   return (
     <>
       <PageHero

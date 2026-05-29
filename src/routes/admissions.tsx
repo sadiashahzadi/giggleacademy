@@ -17,12 +17,12 @@ const steps = [
   { icon: Clock, title: "4. Start Classes", desc: "Receive timetable and begin your sessions." },
 ];
 
-const fees = [
-  { plan: "High School / Matric", price: "Rs. 1,500", per: "/ month per subject" },
-  { plan: "O Level", price: "Rs. 2,500", per: "/ month per subject" },
-  { plan: "A Level / Inter", price: "Rs. 3,500", per: "/ month per subject" },
-  { plan: "University", price: "Custom", per: "Based on subjects" },
-];
+// const fees = [
+//   { plan: "High School / Matric", price: "Rs. 1,500", per: "/ month per subject" },
+//   { plan: "O Level", price: "Rs. 2,500", per: "/ month per subject" },
+//   { plan: "A Level / Inter", price: "Rs. 3,500", per: "/ month per subject" },
+//   { plan: "University", price: "Custom", per: "Based on subjects" },
+// ];
 
 const timings = [
   { batch: "Morning In Summer Holidays", time: "10:00 AM – 1:00 PM" },
@@ -62,10 +62,10 @@ function AdmissionsPage() {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-semibold tracking-widest uppercase text-primary">Fee Structure</span>
-            <h2 className="mt-3 text-3xl md:text-4xl font-bold">Affordable plans for every level</h2>
+            {/* <h2 className="mt-3 text-3xl md:text-4xl font-bold">Affordable plans for every level</h2> */}
             <p className="mt-3 text-muted-foreground text-sm">Discounts available for siblings and multi-subject enrollments.</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 ">
+          {/* <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 ">
             {fees.map((f, i) => (
               <Card key={f.plan} className={`p-6 hover-lift border-green-950 animate-fade-up bg-background ${i === 1 ? "ring-2 ring-primary shadow-elegant border-green-950" : "shadow-card"}`} style={{ animationDelay: `${i * 0.08}s` }}>
                 <div className="text-sm font-medium text-muted-foreground">{f.plan}</div>
@@ -73,7 +73,7 @@ function AdmissionsPage() {
                 <div className="mt-1 text-xs text-muted-foreground">{f.per}</div>
               </Card>
             ))}
-          </div>
+          </div> */}
         </div>
       </section>
 

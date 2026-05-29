@@ -29,12 +29,12 @@ const schema = z.object({
     .regex(/^[+0-9 ()-]+$/, { message: "Phone number format is invalid" }),
 });
 
-const fees: Array<[string, string, string]> = [
-  ["High School / Matric", "Rs. 1,500", "per month / subject"],
-  ["O Level",              "Rs. 2,500", "per month / subject"],
-  ["A Level / Inter",      "Rs. 3,500", "per month / subject"],
-  ["University",           "Custom",    "based on subjects"],
-];
+// const fees: Array<[string, string, string]> = [
+//   ["High School / Matric", "Rs. 1,500", "per month / subject"],
+//   ["O Level",              "Rs. 2,500", "per month / subject"],
+//   ["A Level / Inter",      "Rs. 3,500", "per month / subject"],
+//   ["University",           "Custom",    "based on subjects"],
+// ];
 
 const timetable: Array<[string, string, string]> = [
   ["Morning In Summer Holidays",  "10:00 AM – 1:00 PM", "High School · Matric · O Level · Inter · A Level · University"],
@@ -104,7 +104,7 @@ export function DownloadFeeSheet() {
     autoTable(doc, {
       startY: 215,
       head:  [["Program", "Fee", "Notes"]],
-      body:  fees,
+      // body:  fees,
       theme: "grid",
       headStyles: {
         fillColor:  NAVY,
